@@ -1,0 +1,59 @@
+# Full study (Section 5.1, Appendix J): 112 UCR + 30 hold-out datasets, 30 resamples,
+# each algorithm with its default classifier.
+# Run: tsrep run configs/full.toml --n-jobs 40
+#
+# Shared arms: raw, raw + each candidate (matched budget), published, all.
+# Algorithm-specific arms:
+# - QUANT already uses four representations, so the useful questions are whether a
+#   fifth helps (default + one) and which of its four carry the gain (default - one).
+#   These run at each representation's native size, so they compare directly with
+#   published QUANT (identical to the native four-representation arm). QUANT also
+#   gets raw + its own smoothed first difference.
+# - Default + Hilbert for MultiRocket and Hydra (KG-MTP already uses it).
+# - Raw + first difference + Hilbert for RDST.
+
+[experiment]
+name = "full"
+dataset_list = ["dataset_lists/ucr112.txt", "dataset_lists/redux30.txt"]
+data_dir = "datasets"                   # <data_dir>/<Name>/<Name>[_eq|_nmv]_TRAIN.ts
+resample_dir = "PythonResampleIndices"  # tsml-eval resample indices
+n_resamples = 30
+budget_scale = 1.0
+seed = 0
+n_jobs = 1
+
+[representations]
+candidates = ["diff1", "diff2", "hilbert", "haar", "envelope", "fft_abs", "acf", "ar"]
+
+[arms]
+groups = ["raw", "raw_plus_each", "published", "all"]
+
+[algorithms.quant]
+classifiers = ["extratrees"]
+extra_candidates = ["diff1_smooth"]
+extra_groups = ["default_plus_each", "default_minus_each"]
+group_budgets = { default_plus_each = "native", default_minus_each = "native" }
+
+[algorithms.rdst]
+classifiers = ["ridge_rdst"]
+
+[algorithms.rdst.custom]
+"raw+diff1+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.weasel2]
+classifiers = ["ridge_weasel"]
+
+[algorithms.multirocket]
+classifiers = ["ridge"]
+
+[algorithms.multirocket.custom]
+"default+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.hydra]
+classifiers = ["ridge_hydra"]
+
+[algorithms.hydra.custom]
+"default+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.kgmtp]
+classifiers = ["ridge"]

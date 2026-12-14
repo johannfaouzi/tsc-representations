@@ -1,0 +1,60 @@
+# Per-dataset selection of representations (Section 5.4, Appendix C): can a
+# per-dataset choice of arm, made on the training set only, beat the published
+# configuration? Same arms as the full study on its first 10 resamples, plus a
+# validation accuracy on the training set for every arm (tsrep.validation): exact
+# leave-one-out for ridge on label-free features (MultiRocket, Hydra, KG-MTP), 5-fold
+# for QUANT's extra trees on fixed features, and 3-fold with the transform refitted for
+# RDST and WEASEL 2.0, whose transforms use the labels. The test accuracies reproduce
+# the full study's resamples 0-9.
+# Run: tsrep run configs/q3.toml --n-jobs 40
+# Analysis: python scripts/analyse_q3.py results/q3
+
+[experiment]
+name = "q3"
+dataset_list = ["dataset_lists/ucr112.txt", "dataset_lists/redux30.txt"]
+data_dir = "datasets"                   # <data_dir>/<Name>/<Name>[_eq|_nmv]_TRAIN.ts
+resample_dir = "PythonResampleIndices"  # tsml-eval resample indices
+n_resamples = 10
+budget_scale = 1.0
+seed = 0
+n_jobs = 1
+
+[representations]
+candidates = ["diff1", "diff2", "hilbert", "haar", "envelope", "fft_abs", "acf", "ar"]
+
+[validation]
+folds = 5        # extra trees (QUANT) on fixed training features
+refit_folds = 3  # RDST and WEASEL 2.0: transform refitted in each fold
+
+[arms]
+groups = ["raw", "raw_plus_each", "published", "all"]
+
+[algorithms.quant]
+classifiers = ["extratrees"]
+extra_candidates = ["diff1_smooth"]
+extra_groups = ["default_plus_each", "default_minus_each"]
+group_budgets = { default_plus_each = "native", default_minus_each = "native" }
+
+[algorithms.rdst]
+classifiers = ["ridge_rdst"]
+
+[algorithms.rdst.custom]
+"raw+diff1+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.weasel2]
+classifiers = ["ridge_weasel"]
+
+[algorithms.multirocket]
+classifiers = ["ridge"]
+
+[algorithms.multirocket.custom]
+"default+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.hydra]
+classifiers = ["ridge_hydra"]
+
+[algorithms.hydra.custom]
+"default+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.kgmtp]
+classifiers = ["ridge"]

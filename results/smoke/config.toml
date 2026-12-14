@@ -1,0 +1,35 @@
+# Smoke run: checks that every algorithm x representation arm runs end to end.
+# Budgets are scaled to 10% and only datasets bundled with aeon are used, so the
+# numbers are NOT study results.
+
+[experiment]
+name = "smoke"
+dataset_list = "dataset_lists/bundled.txt"
+resamples = [0, 1, 2]
+budget_scale = 0.1
+seed = 0
+n_jobs = 2
+
+[representations]
+candidates = ["diff1", "diff2", "hilbert", "haar", "envelope", "fft_abs", "acf", "ar"]
+
+[arms]
+groups = ["raw", "raw_plus_each", "published", "all"]
+
+[algorithms.quant]
+classifiers = ["extratrees", "ridge"]
+
+[algorithms.multirocket]
+classifiers = ["ridge"]
+
+[algorithms.rdst]
+classifiers = ["ridge_rdst"]
+
+[algorithms.weasel2]
+classifiers = ["ridge_weasel"]
+
+[algorithms.hydra]
+classifiers = ["ridge_hydra"]
+
+[algorithms.kgmtp]
+classifiers = ["ridge"]

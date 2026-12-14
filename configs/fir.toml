@@ -1,0 +1,72 @@
+# Confirmation of the local Hilbert filter (Section 5.6, docs/confirmation_hypotheses.md).
+# The mechanism run singled out the 33-tap local Hilbert filter (hilbert_fir16) on
+# resamples 0-9; this run tests it on fresh resamples (10-29), with the hypotheses
+# written down before running:
+# - kernel lengths: raw + local Hilbert filter with 17, 33 and 65 taps;
+# - the published defaults with the first difference replaced by the 33-tap filter
+#   (MultiRocket, Hydra, WEASEL 2.0: raw + filter, an arm of the scan; QUANT: its
+#   smoothed first difference replaced, at native size);
+# - the recommended configurations with the same swap: raw + filter + Hilbert against
+#   raw + first difference + Hilbert.
+# Raw, raw + Hilbert, raw + first difference, the published arms and raw + first
+# difference + Hilbert (MultiRocket, Hydra, RDST) come from results/full, which has
+# these resamples; the other references are run here.
+# Run: tsrep run configs/fir.toml --n-jobs 40
+# Analysis: python scripts/analyse_fir.py results/fir results/full
+
+[experiment]
+name = "fir"
+dataset_list = ["dataset_lists/ucr112.txt", "dataset_lists/redux30.txt"]
+data_dir = "datasets"
+resample_dir = "PythonResampleIndices"
+resamples = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+budget_scale = 1.0
+seed = 0
+n_jobs = 1
+
+[representations]
+candidates = ["hilbert_fir8", "hilbert_fir16", "hilbert_fir32"]
+
+[arms]
+groups = ["raw_plus_each"]
+
+[algorithms.quant]
+classifiers = ["extratrees"]
+group_budgets = { custom = "native" }
+
+[algorithms.quant.custom]
+# QUANT's published representations with the smoothed first difference replaced.
+"default:fir16" = ["raw", "hilbert_fir16", "diff2", "fft_abs"]
+
+[algorithms.rdst]
+classifiers = ["ridge_rdst"]
+
+[algorithms.rdst.custom]
+"raw+hilbert_fir16+hilbert" = ["raw", "hilbert_fir16", "hilbert"]
+
+[algorithms.weasel2]
+classifiers = ["ridge_weasel"]
+
+[algorithms.weasel2.custom]
+"raw+hilbert_fir16+hilbert" = ["raw", "hilbert_fir16", "hilbert"]
+"raw+diff1+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.multirocket]
+classifiers = ["ridge"]
+
+[algorithms.multirocket.custom]
+"raw+hilbert_fir16+hilbert" = ["raw", "hilbert_fir16", "hilbert"]
+
+[algorithms.hydra]
+classifiers = ["ridge_hydra"]
+
+[algorithms.hydra.custom]
+"raw+hilbert_fir16+hilbert" = ["raw", "hilbert_fir16", "hilbert"]
+
+[algorithms.kgmtp]
+classifiers = ["ridge"]
+
+[algorithms.kgmtp.custom]
+# KG-MTP's published representations, matched budget, and with the swap.
+"raw+diff1+hilbert" = ["raw", "diff1", "hilbert"]
+"raw+hilbert_fir16+hilbert" = ["raw", "hilbert_fir16", "hilbert"]

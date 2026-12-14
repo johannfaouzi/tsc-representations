@@ -1,0 +1,16 @@
+algorithm,dataset,arm,gain_over_published
+hydra,SemgHandMovementCh2,raw+acf,17.733333333333334
+quant,PigCVP,raw+acf,12.788461538461533
+hydra,DodgerLoopDay,raw+envelope,9.870129870129873
+hydra,SemgHandSubjectCh2,raw+acf,9.303703703703704
+hydra,SemgHandMovementCh2,raw+envelope,9.103703703703715
+hydra,SemgHandMovementCh2,raw+fft_abs,8.511111111111113
+hydra,SemgHandMovementCh2,raw+hilbert,8.481481481481481
+hydra,DodgerLoopDay,raw+hilbert,8.268398268398279
+hydra,SemgHandSubjectCh2,raw+hilbert,7.733333333333334
+weasel2,SemgHandMovementCh2,raw+envelope,7.333333333333343
+multirocket,DodgerLoopDay,raw+envelope,7.186147186147174
+hydra,SemgHandSubjectCh2,raw+envelope,6.896296296296285
+rdst,SemgHandMovementCh2,raw+acf,6.866666666666674
+multirocket,InlineSkate,raw+fft_abs,6.7757575757575665
+hydra,DodgerLoopDay,raw+haar,6.363636363636367

@@ -1,0 +1,6 @@
+# Univariate datasets bundled with aeon (usable offline). Smoke tests only.
+ArrowHead
+Covid3Month_disc
+GunPoint
+ItalyPowerDemand
+OSULeaf

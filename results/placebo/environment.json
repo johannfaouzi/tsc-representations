@@ -1,0 +1,13 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.12.73+deb13-amd64-x86_64-with-glibc2.41",
+  "processor": "x86_64",
+  "cpu_count": 80,
+  "numpy": "2.3.5",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.6",
+  "aeon": "1.6.0",
+  "numba": "0.63.1",
+  "started": "2026-12-02T14:51:58+00:00"
+}

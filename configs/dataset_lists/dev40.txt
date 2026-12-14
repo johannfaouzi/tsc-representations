@@ -1,0 +1,44 @@
+# The 40 "development" datasets of Dempster et al. (2020), ROCKET, Appendix D (marked
+# with an asterisk), also used for the ablations of MiniRocket, MultiRocket, Hydra and
+# KG-MTP. The defaults of those algorithms were tuned on these datasets.
+# None of them is among the 30 bake off redux datasets used as the hold-out set.
+Beef
+BirdChicken
+Car
+CricketX
+CricketY
+CricketZ
+DistalPhalanxTW
+ECG5000
+FiftyWords
+Fish
+FordA
+FordB
+Haptics
+Herring
+InsectWingbeatSound
+ItalyPowerDemand
+LargeKitchenAppliances
+Lightning7
+Meat
+MedicalImages
+MiddlePhalanxOutlineAgeGroup
+MiddlePhalanxOutlineCorrect
+OSULeaf
+OliveOil
+Phoneme
+Plane
+ProximalPhalanxOutlineCorrect
+ProximalPhalanxTW
+ScreenType
+ShapeletSim
+Strawberry
+SwedishLeaf
+SyntheticControl
+ToeSegmentation1
+Trace
+UWaveGestureLibraryY
+Wafer
+WordSynonyms
+Worms
+Yoga

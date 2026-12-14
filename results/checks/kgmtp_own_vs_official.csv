@@ -1,0 +1,16 @@
+dataset,resample,official,own
+GunPoint,0,1.0000,1.0000
+GunPoint,1,1.0000,1.0000
+GunPoint,2,0.9933,0.9933
+ItalyPowerDemand,0,0.9640,0.9640
+ItalyPowerDemand,1,0.9699,0.9689
+ItalyPowerDemand,2,0.9436,0.9436
+Beef,0,0.8000,0.8000
+Beef,1,0.8000,0.7333
+Beef,2,0.7333,0.7667
+DodgerLoopDay,0,0.5714,0.5714
+DodgerLoopDay,1,0.5455,0.5455
+DodgerLoopDay,2,0.6364,0.6364
+GesturePebbleZ1,0,0.9070,0.9070
+GesturePebbleZ1,1,0.9884,0.9884
+GesturePebbleZ1,2,0.9535,0.9535

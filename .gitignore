@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+
+# Local data: datasets, tsml-eval resample indices, bake-off reference results.
+data/
+datasets/
+PythonResampleIndices/
+logs/
+*.csv.tmp
+
+# Per-task results, probabilities and large summaries: archived on Zenodo.
+results/*/raw/
+results/*/proba/
+results/*/summary/all_results.csv
+results/output/summary/combinations_by_task.csv
+!results/smoke/raw/

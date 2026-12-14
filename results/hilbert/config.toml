@@ -1,0 +1,42 @@
+# Mechanism of the Hilbert gain (Section 5.5): six representations, each keeping or
+# removing one property of the Hilbert transform, added to raw at the matched budget,
+# for the six algorithms with their default classifiers, on the full study's datasets
+# and its first 10 resamples. Raw, raw + Hilbert, raw + first difference and raw +
+# envelope are not rerun: the analysis takes them from results/full.
+# Run: tsrep run configs/hilbert.toml --n-jobs 40
+# Analysis: python scripts/analyse_hilbert.py results/hilbert results/full
+
+[experiment]
+name = "hilbert"
+dataset_list = ["dataset_lists/ucr112.txt", "dataset_lists/redux30.txt"]
+data_dir = "datasets"
+resample_dir = "PythonResampleIndices"
+n_resamples = 10
+budget_scale = 1.0
+seed = 0
+n_jobs = 1
+
+[representations]
+candidates = ["allpass_random", "phase45", "hilbert_fir4", "hilbert_fir16",
+              "phase_cos", "inst_freq"]
+
+[arms]
+groups = ["raw_plus_each"]
+
+[algorithms.quant]
+classifiers = ["extratrees"]
+
+[algorithms.rdst]
+classifiers = ["ridge_rdst"]
+
+[algorithms.weasel2]
+classifiers = ["ridge_weasel"]
+
+[algorithms.multirocket]
+classifiers = ["ridge"]
+
+[algorithms.hydra]
+classifiers = ["ridge_hydra"]
+
+[algorithms.kgmtp]
+classifiers = ["ridge"]

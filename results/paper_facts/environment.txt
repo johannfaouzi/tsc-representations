@@ -1,0 +1,24 @@
+# CPU
+CPU(s):                                  80
+Model name:                              Intel(R) Xeon(R) Gold 5218R CPU @ 2.10GHz
+Thread(s) per core:                      2
+Socket(s):                               2
+
+# Memory
+total       utilisé      libre     partagé tamp/cache   disponible
+Mem:             503           6         410           0          90         497
+
+# OS
+Linux-6.12.73+deb13-amd64-x86_64-with-glibc2.41
+
+# Python
+3.13.5
+
+# Packages
+aeon                   1.6.0
+joblib                 1.6.0
+numba                  0.63.1
+numpy                  2.3.5
+pandas                 3.0.6
+scikit-learn           1.9.1
+scipy                  1.17.1

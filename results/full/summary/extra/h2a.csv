@@ -1,0 +1,7 @@
+statistic,non_convolution,estimate,ci_low,ci_high
+"Linear-filter gain, non-convolution minus convolution",with QUANT,0.705541737871696,0.48788237546786845,0.96852819850029
+"Same, minus the nonlinear-transform gap (difference in differences)",with QUANT,-0.23119805480779854,-0.3659263524335327,-0.10584707356146404
+"(Hilbert minus differences), convolution minus non-convolution",with QUANT,0.636384953874193,0.39804219054636064,0.8988346429628069
+"Linear-filter gain, non-convolution minus convolution",without QUANT,0.29341492472623065,0.1320934300927973,0.46313220699022944
+"Same, minus the nonlinear-transform gap (difference in differences)",without QUANT,-0.296721674713499,-0.41805011406285686,-0.18340515461744145
+"(Hilbert minus differences), convolution minus non-convolution",without QUANT,0.1936302906066444,0.04245298764877297,0.3450378280478873

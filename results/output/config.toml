@@ -1,0 +1,76 @@
+# Output side (Section 5.7, Appendix D): classifiers and their combination.
+# Five arms per algorithm (raw, raw + Hilbert, published, the published default with
+# Hilbert, all representations), each with three classifiers: the algorithm's default,
+# an alternative, and Naive Bayes. Combinations: the calibrated average of the first two
+# ("ensemble", as in PULSAR), of all three ("ensemble_all"), and one model per
+# representation with probabilities averaged ("blocks:<classifier>").
+# Every model's calibrated test probabilities and out-of-fold training scores are saved
+# (results/output/proba/), so other combinations, stacking included, can be computed
+# later without rerunning.
+# The alternative to ridge is PULSAR's extra trees (50 trees); QUANT keeps its own
+# (200 trees) with ridge as the alternative. Naive Bayes: multinomial for WEASEL 2.0's
+# word counts, mixed for RDST (multinomial on the occurrence counts), Gaussian elsewhere.
+# Run: tsrep run configs/output.toml --n-jobs 40
+# Analysis: python scripts/analyse_output.py results/output results/full
+
+[experiment]
+name = "output"
+dataset_list = ["dataset_lists/ucr112.txt", "dataset_lists/redux30.txt"]
+data_dir = "datasets"
+resample_dir = "PythonResampleIndices"
+n_resamples = 10
+budget_scale = 1.0
+seed = 0
+n_jobs = 1
+
+[representations]
+candidates = ["hilbert"]
+
+[arms]
+groups = ["raw", "raw_plus_each", "published"]
+
+[arms.custom]
+# Same representations, order and budget as the full study's "all" arm.
+"all" = ["raw", "diff1", "diff2", "hilbert", "haar", "envelope", "fft_abs", "acf", "ar"]
+
+[output]
+calibration_folds = 3
+combine = true
+blocks = true
+save_probabilities = true
+
+[algorithms.quant]
+classifiers = ["extratrees", "ridge", "gaussiannb"]
+extra_groups = ["default_plus_each"]
+group_budgets = { default_plus_each = "native" }
+
+[algorithms.rdst]
+classifiers = ["ridge_rdst", "extratrees50", "mixednb_rdst"]
+
+[algorithms.rdst.custom]
+"raw+diff1+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.weasel2]
+classifiers = ["ridge_weasel", "extratrees50", "multinomialnb"]
+
+[algorithms.weasel2.custom]
+"default+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.multirocket]
+classifiers = ["ridge", "extratrees50", "gaussiannb"]
+
+[algorithms.multirocket.custom]
+"default+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.hydra]
+classifiers = ["ridge_hydra", "extratrees50", "gaussiannb"]
+
+[algorithms.hydra.custom]
+"default+hilbert" = ["raw", "diff1", "hilbert"]
+
+[algorithms.kgmtp]
+classifiers = ["ridge", "extratrees50", "gaussiannb"]
+
+[algorithms.kgmtp.custom]
+# KG-MTP's own representations at the matched budget (published KG-MTP has its own).
+"raw+diff1+hilbert" = ["raw", "diff1", "hilbert"]

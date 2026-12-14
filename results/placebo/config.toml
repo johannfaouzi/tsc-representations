@@ -1,0 +1,39 @@
+# Placebo arm (Appendix B): the raw series with a second, differently seeded set of
+# raw-series features, each set at the full budget of the raw-only arm, against the
+# raw-only arm. Each algorithm runs with its default classifier (the classifier of its
+# aeon implementation) and an alternative one, on the 40 development datasets with
+# 5 resamples.
+
+[experiment]
+name = "placebo"
+dataset_list = "dataset_lists/dev40.txt"
+data_dir = "datasets"                   # <data_dir>/<Name>/<Name>[_eq|_nmv]_TRAIN.ts
+resample_dir = "PythonResampleIndices"  # tsml-eval resample indices
+resamples = [0, 1, 2, 3, 4]
+budget_scale = 1.0
+seed = 0
+n_jobs = 4
+
+[representations]
+candidates = []
+
+[arms]
+groups = ["raw", "placebo"]
+
+[algorithms.multirocket]
+classifiers = ["ridge", "extratrees"]
+
+[algorithms.hydra]
+classifiers = ["ridge_hydra", "extratrees"]
+
+[algorithms.kgmtp]
+classifiers = ["ridge", "extratrees"]
+
+[algorithms.quant]
+classifiers = ["extratrees", "ridge"]
+
+[algorithms.rdst]
+classifiers = ["ridge_rdst", "extratrees"]
+
+[algorithms.weasel2]
+classifiers = ["ridge_weasel", "extratrees"]

@@ -1,0 +1,35 @@
+# 30 newer univariate datasets introduced by the bake off redux (hold-out set).
+# Folder names. Where the original data are unequal-length or have missing values,
+# the loader uses the _eq (equal length) or _nmv (no missing values) file in the same
+# folder, as the bake off redux did; the file used is recorded as `dataset_file`.
+# Source: aeon 1.6.0 (aeon.datasets.tsc_datasets.redux).
+AconityMINIPrinterLarge
+AconityMINIPrinterSmall
+AllGestureWiimoteX
+AllGestureWiimoteY
+AllGestureWiimoteZ
+AsphaltObstaclesUni
+AsphaltPavementTypeUni
+AsphaltRegularityUni
+Colposcopy
+Covid3Month_disc
+DodgerLoopDay
+DodgerLoopGame
+DodgerLoopWeekend
+ElectricDeviceDetection
+FloodModeling1_disc
+FloodModeling2_disc
+FloodModeling3_disc
+GestureMidAirD1
+GestureMidAirD2
+GestureMidAirD3
+GesturePebbleZ1
+GesturePebbleZ2
+KeplerLightCurves
+MelbournePedestrian
+PLAID
+PhoneHeartbeatSound
+PickupGestureWiimoteZ
+ShakeGestureWiimoteZ
+SharePriceIncrease
+Tools

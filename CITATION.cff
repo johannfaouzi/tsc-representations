@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "tsc-representations: input representations in time series classification"
+authors:
+  - family-names: Faouzi
+    given-names: Johann
+  - family-names: Bagnall
+    given-names: Anthony
+license: BSD-3-Clause
+repository-code: "https://github.com/johannfaouzi/tsc-representations"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25192729
+    description: "Per-task results and saved probabilities (Zenodo)"
+preferred-citation:
+  type: article
+  title: "Which input representations help time series classifiers, and why?"
+  authors:
+    - family-names: Faouzi
+      given-names: Johann
+    - family-names: Bagnall
+      given-names: Anthony
+  year: 2026
+  notes: "Manuscript submitted for publication."
